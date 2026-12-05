@@ -11,17 +11,35 @@ public:
     string resultingString(string s) {
 
         int i = 0;
-        while(i<(int)s.size()-1){
-            while(i+1 < s.length() && adj(s[i],s[i+1])){
-               s.erase(i, 2);
+        string res = "";
+        // while(i<(int)s.size()-1){
+        //     while(i+1 < s.length() && adj(s[i],s[i+1])){
+        //        s.erase(i, 2);
 
-               if(i>0) i--; 
-               if(i>=s.length()) break;
+        //        if(i>0) i--; 
+        //        if(i>=s.length()) break;
+        //     }
+
+        //     i++;
+        // }
+
+        // return s;
+
+        for(char c : s){
+            if(!res.empty()){
+                char last = res.back();
+
+                int diff = abs(last - c);
+
+                if(diff==1 || diff==25){
+                    res.pop_back();
+                    continue;
+                }
             }
 
-            i++;
+            res+=c;
         }
 
-        return s;
+        return res;
     }
 };
